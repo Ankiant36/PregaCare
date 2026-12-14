@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --pc-bg-canvas: #fdfbfc;
+  --pc-bg-surface: #ffffff;
+  --pc-bg-subtle: #f7f3fa;
+  --pc-bg-blush: #fdf2f7;
+  --pc-border: #eadff0;
+  --pc-text-primary: #24192c;
+  --pc-text-secondary: #5c4c68;
+  --pc-text-muted: #7d6d89;
+  --pc-accent-plum: #9d4e7b;
+  --pc-accent-plum-hover: #843e66;
+  --pc-accent-lavender: #7c5ba6;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--pc-bg-canvas);
+    color: var(--pc-text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-nums {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-card {
+  background-color: var(--pc-bg-surface);
+  border: 1px solid var(--pc-border);
+  border-radius: 1rem;
+}
+
+.pc-surface-subtle {
+  background-color: var(--pc-bg-subtle);
+  border: 1px solid var(--pc-border);
+  border-radius: 0.875rem;
+}
+
+.pc-input {
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #dccde5;
+  border-radius: 0.625rem;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  color: var(--pc-text-primary);
+  transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pc-input:focus {
+  outline: none;
+  border-color: var(--pc-accent-plum);
+  box-shadow: 0 0 0 3px rgba(157, 78, 123, 0.14);
+}
+
+.pc-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--pc-accent-plum);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.625rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pc-btn-primary:hover:not(:disabled) {
+  background-color: var(--pc-accent-plum-hover);
+}
+
+.pc-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pc-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #ffffff;
+  color: var(--pc-text-primary);
+  border: 1px solid #dccde5;
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.5625rem 1.125rem;
+  border-radius: 0.625rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.pc-btn-secondary:hover:not(:disabled) {
+  background-color: var(--pc-bg-subtle);
+  border-color: #c8b2d6;
+}

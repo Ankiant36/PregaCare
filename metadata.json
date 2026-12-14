@@ -1,0 +1,8 @@
+{
+  "name": "PregaCare – Pregnancy Wellness and Health Monitoring",
+  "description": "PregaCare is a full-stack pregnancy wellness and maternal health monitoring platform built with React, Vite, FastAPI, and MySQL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
