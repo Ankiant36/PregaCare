@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminDashboardPage from './pages/AdminDashboardPage';
@@ -14,37 +14,138 @@ import RegisterPage from './pages/RegisterPage';
 import SymptomTrackerPage from './pages/SymptomTrackerPage';
 import WellnessGuidePage from './pages/WellnessGuidePage';
 import { AuthProvider, useAuth } from './services/authContext';
+import { PREGACARE_BRAND } from './styles/theme';
+
+const PAGE_TITLES = {
+  login: 'Sign In',
+  register: 'Create Patient Account',
+  dashboard: 'Pregnancy Dashboard',
+  profile: 'Pregnancy Profile',
+  tracker: 'Pregnancy Tracker',
+  health: 'Health Records',
+  symptoms: 'Symptom Tracker',
+  doctors: 'Doctor Directory',
+  appointments: 'Appointments',
+  medications: 'Medication Management',
+  wellness: 'Wellness Guide',
+  admin: 'Admin Dashboard',
+};
+
+const VALID_PAGES = new Set([
+  'dashboard',
+  'profile',
+  'tracker',
+  'health',
+  'symptoms',
+  'doctors',
+  'appointments',
+  'medications',
+  'wellness',
+  'admin',
+]);
+
+function readHashRoute() {
+  const hash = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
+  return hash || null;
+}
 
 function PregaCareRouter() {
   const { isAuthenticated, isAdmin } = useAuth();
-  const [authScreen, setAuthScreen] = useState('login');
-  const [currentPage, setCurrentPage] = useState('dashboard');
+  const [authScreen, setAuthScreen] = useState(() =>
+    readHashRoute() === 'register' ? 'register' : 'login'
+  );
+  const [currentPage, setCurrentPage] = useState(() => {
+    const hash = readHashRoute();
+    return hash && VALID_PAGES.has(hash) ? hash : 'dashboard';
+  });
   const [preselectedDoctorId, setPreselectedDoctorId] = useState('');
+  const [announcement, setAnnouncement] = useState('');
 
+  const handleNavigate = useCallback((page) => {
+    const target = VALID_PAGES.has(page) ? page : 'dashboard';
+    setCurrentPage(target);
+    if (window.location.hash !== `#${target}`) {
+      window.location.hash = target;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleAuthSwitch = useCallback((screen) => {
+    setAuthScreen(screen);
+    if (window.location.hash !== `#${screen}`) {
+      window.location.hash = screen;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  // Keep state synchronized when the user clicks browser Back/Forward buttons.
+  useEffect(() => {
+    const onHashChange = () => {
+      const hash = readHashRoute();
+      if (!isAuthenticated) {
+        if (hash === 'register' || hash === 'login') {
+          setAuthScreen(hash);
+        }
+        return;
+      }
+      if (hash && VALID_PAGES.has(hash)) {
+        setCurrentPage(hash);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [isAuthenticated]);
+
+  // Redirect authenticated users to their role's landing page.
   useEffect(() => {
     if (isAuthenticated) {
-      setCurrentPage(isAdmin ? 'admin' : 'dashboard');
+      const defaultPage = isAdmin ? 'admin' : 'dashboard';
+      setCurrentPage(defaultPage);
+      if (window.location.hash !== `#${defaultPage}`) {
+        window.location.hash = defaultPage;
+      }
     }
   }, [isAuthenticated, isAdmin]);
 
-  if (!isAuthenticated) {
-    if (authScreen === 'register') {
-      return <RegisterPage onSwitchToLogin={() => setAuthScreen('login')} />;
-    }
-    return <LoginPage onSwitchToRegister={() => setAuthScreen('register')} />;
-  }
+  // Update document title and screen-reader route announcement on screen change.
+  useEffect(() => {
+    const activeKey = isAuthenticated ? currentPage : authScreen;
+    const label = PAGE_TITLES[activeKey] || PREGACARE_BRAND.fullTitle;
+    document.title = `${label} | ${PREGACARE_BRAND.shortName}`;
+    setAnnouncement(`Navigated to ${label}`);
+  }, [isAuthenticated, currentPage, authScreen]);
 
-  const handleBookWithDoctor = (doctorId) => {
-    setPreselectedDoctorId(String(doctorId));
-    setCurrentPage('appointments');
-  };
+  const handleBookWithDoctor = useCallback(
+    (doctorId) => {
+      setPreselectedDoctorId(String(doctorId));
+      handleNavigate('appointments');
+    },
+    [handleNavigate]
+  );
+
+  if (!isAuthenticated) {
+    return (
+      <>
+        <div className="sr-only" aria-live="polite" aria-atomic="true">
+          {announcement}
+        </div>
+        {authScreen === 'register' ? (
+          <RegisterPage onSwitchToLogin={() => handleAuthSwitch('login')} />
+        ) : (
+          <LoginPage onSwitchToRegister={() => handleAuthSwitch('register')} />
+        )}
+      </>
+    );
+  }
 
   const renderPage = () => {
     switch (currentPage) {
       case 'dashboard':
         return (
           <ProtectedRoute allowedRoles={['patient']}>
-            <PatientDashboardPage onNavigate={setCurrentPage} />
+            <PatientDashboardPage onNavigate={handleNavigate} />
           </ProtectedRoute>
         );
       case 'profile':
@@ -105,13 +206,16 @@ function PregaCareRouter() {
         return isAdmin ? (
           <AdminDashboardPage />
         ) : (
-          <PatientDashboardPage onNavigate={setCurrentPage} />
+          <PatientDashboardPage onNavigate={handleNavigate} />
         );
     }
   };
 
   return (
-    <Layout currentPage={currentPage} onNavigate={setCurrentPage}>
+    <Layout currentPage={currentPage} onNavigate={handleNavigate}>
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {announcement}
+      </div>
       {renderPage()}
     </Layout>
   );

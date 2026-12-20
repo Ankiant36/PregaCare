@@ -3,7 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#9D4E7B" />
+    <meta name="author" content="PregaCare" />
+    <meta
+      name="keywords"
+      content="PregaCare, pregnancy wellness, maternal health monitoring, pregnancy tracker, prenatal appointments, health records"
+    />
     <title>PregaCare – Pregnancy Wellness and Health Monitoring</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FDF2F7'/%3E%3Cpath d='M32 50s-16-9.8-16-22a9.5 9.5 0 0 1 16-6.9A9.5 9.5 0 0 1 48 28c0 12.2-16 22-16 22z' fill='%239D4E7B'/%3E%3C/svg%3E"
+    />
     <meta
       name="description"
       content="PregaCare – Pregnancy Wellness and Health Monitoring platform for tracking pregnancy milestones, maternal health records, symptoms, appointments, medications, and prenatal wellness education."
@@ -15,6 +26,11 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PregaCare – Pregnancy Wellness and Health Monitoring" />
+    <meta
+      name="twitter:description"
+      content="Track pregnancy milestones, vitals, symptoms, doctor visits, and wellness guides in one calm space."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -22,8 +38,23 @@
       rel="stylesheet"
     />
   </head>
-  <body>
-    <div id="root"></div>
+  <body class="bg-[#FDFBFC] text-[#24192C]">
+    <noscript>
+      <div style="font-family: sans-serif; padding: 2rem; text-align: center; color: #24192C;">
+        <h1>PregaCare – Pregnancy Wellness and Health Monitoring</h1>
+        <p>Please enable JavaScript in your browser to use the PregaCare application.</p>
+      </div>
+    </noscript>
+    <div id="root">
+      <div
+        style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; background: #FDFBFC; color: #5C4C68; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;"
+      >
+        <div
+          style="width: 2rem; height: 2rem; border-radius: 9999px; border: 3px solid #EADFF0; border-top-color: #9D4E7B;"
+        ></div>
+        <span style="font-size: 0.875rem; font-weight: 500; color: #24192C;">Loading PregaCare...</span>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
