@@ -16,7 +16,7 @@
 
 @layer base {
   html {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--pc-bg-canvas);
     color: var(--pc-text-primary);
     -webkit-font-smoothing: antialiased;
@@ -26,7 +26,7 @@
   h2,
   h3,
   .font-display {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: 'Fraunces', 'Noto Sans Bengali', Georgia, serif;
     text-wrap: balance;
   }
 

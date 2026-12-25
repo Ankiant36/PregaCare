@@ -146,6 +146,7 @@ function createInitialState() {
     nextAppointmentId: 1,
     nextMedicationId: 1,
     nextReminderId: 1,
+    nextMentalHealthId: 1,
     users: [],
     doctors: [...REFERENCE_DOCTORS],
     pregnancies: [],
@@ -154,6 +155,7 @@ function createInitialState() {
     appointments: [],
     medications: [],
     medication_reminders: [],
+    mental_health_logs: [],
   };
 }
 
@@ -165,6 +167,12 @@ function loadState() {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.users)) {
+        if (!Array.isArray(parsed.mental_health_logs)) {
+          parsed.mental_health_logs = [];
+        }
+        if (typeof parsed.nextMentalHealthId !== 'number') {
+          parsed.nextMentalHealthId = 1;
+        }
         memoryStore = parsed;
         return memoryStore;
       }
@@ -388,6 +396,13 @@ export function executeLocalRequest(path, options = {}, token = null) {
           .map((r) => ({ ...m, ...r }))
       );
 
+    const latestMentalHealth =
+      (state.mental_health_logs || [])
+        .filter((m) => m.patient_id === pid)
+        .slice()
+        .sort((a, b) => (b.check_in_date > a.check_in_date ? 1 : b.checkin_id - a.checkin_id))[0] ||
+      null;
+
     return {
       patient_name: user.full_name,
       patient_id: pid,
@@ -396,6 +411,7 @@ export function executeLocalRequest(path, options = {}, token = null) {
       recent_health_records: recentRecords,
       upcoming_appointments: upcomingAppts,
       medication_reminders: medReminders,
+      latest_mental_health: latestMentalHealth,
     };
   }
 
@@ -516,6 +532,43 @@ export function executeLocalRequest(path, options = {}, token = null) {
       );
       saveState(state);
       return { message: 'Symptom deleted.' };
+    }
+  }
+
+  if (path.startsWith('/api/mental-health')) {
+    const pid = user.patient_id;
+    const parts = path.split('/').filter(Boolean);
+    const id = parts[2] ? Number(parts[2]) : null;
+
+    if (method === 'GET') {
+      return {
+        check_ins: (state.mental_health_logs || [])
+          .filter((m) => m.patient_id === pid)
+          .slice()
+          .sort((a, b) => (b.check_in_date > a.check_in_date ? 1 : b.checkin_id - a.checkin_id)),
+      };
+    }
+    if (method === 'POST') {
+      const entry = {
+        checkin_id: state.nextMentalHealthId++,
+        patient_id: pid,
+        check_in_date: body.check_in_date || new Date().toISOString().slice(0, 10),
+        mood: body.mood || 'calm',
+        stress_level: body.stress_level || 'low',
+        sleep_hours: body.sleep_hours !== '' && body.sleep_hours != null ? Number(body.sleep_hours) : null,
+        notes: body.notes || null,
+        created_at: new Date().toISOString(),
+      };
+      state.mental_health_logs.push(entry);
+      saveState(state);
+      return { check_in: entry };
+    }
+    if (method === 'DELETE' && id) {
+      state.mental_health_logs = state.mental_health_logs.filter(
+        (m) => !(m.checkin_id === id && m.patient_id === pid)
+      );
+      saveState(state);
+      return { message: 'Emotional check-in deleted.' };
     }
   }
 

@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { ArrowRight, Lock, Mail } from 'lucide-react';
+import { ArrowRight, Globe, Lock, Mail } from 'lucide-react';
 import StatusNotice from '../components/StatusNotice';
 import { useAuth } from '../services/authContext';
+import { useLanguage } from '../services/languageContext';
 import { PREGACARE_BRAND } from '../styles/theme';
 
 export default function LoginPage({ onSwitchToRegister }) {
   const { login } = useAuth();
+  const { lang, toggleLanguage, t } = useLanguage();
   const [roleMode, setRoleMode] = useState('patient');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -40,13 +42,24 @@ export default function LoginPage({ onSwitchToRegister }) {
           <span className="whitespace-nowrap shrink-0">Maternal Vitals</span>
           <span className="whitespace-nowrap shrink-0">Care Scheduling</span>
         </nav>
-        <button
-          type="button"
-          onClick={onSwitchToRegister}
-          className="pc-btn-secondary !py-1.5 !px-3.5 !text-xs"
-        >
-          Create Patient Account
-        </button>
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            aria-label={lang === 'en' ? 'Switch language to Bangla' : 'Switch language to English'}
+            className="pc-btn-secondary !py-1.5 !px-3 !text-xs"
+          >
+            <Globe className="h-3.5 w-3.5 text-[#7C5BA6]" aria-hidden="true" />
+            <span>{t('langSwitchLabel')}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onSwitchToRegister}
+            className="pc-btn-secondary !py-1.5 !px-3.5 !text-xs"
+          >
+            {t('createPatientAccount')}
+          </button>
+        </div>
       </header>
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -64,15 +77,13 @@ export default function LoginPage({ onSwitchToRegister }) {
           <div className="p-6 sm:p-8 space-y-5 bg-white flex-1 flex flex-col justify-between">
             <div className="space-y-2.5">
               <p className="text-xs font-medium text-[#9D4E7B]">
-                Maternal Care &amp; Wellness Platform
+                {t('portalTag')}
               </p>
               <h1 className="font-display text-2xl sm:text-3xl font-semibold leading-tight text-[#24192C]">
-                {PREGACARE_BRAND.fullTitle}
+                {t('brandFull')}
               </h1>
               <p className="text-sm text-[#5C4C68] leading-relaxed">
-                Track weekly pregnancy milestones, monitor blood pressure and blood sugar
-                trends, log symptoms, schedule specialist visits, and manage prenatal
-                medications in one calm digital space.
+                {t('portalDesc')}
               </p>
             </div>
 
@@ -98,10 +109,10 @@ export default function LoginPage({ onSwitchToRegister }) {
           <div className="max-w-md w-full mx-auto space-y-6">
             <div>
               <h2 className="font-display text-2xl font-semibold text-[#24192C]">
-                Sign in to PregaCare
+                {t('signInHeading')}
               </h2>
               <p className="mt-1.5 text-sm text-[#5C4C68]">
-                Select your account role and enter your registered credentials.
+                {t('signInSubtitle')}
               </p>
             </div>
 
@@ -125,7 +136,7 @@ export default function LoginPage({ onSwitchToRegister }) {
                     : 'text-[#5C4C68] hover:text-[#24192C]'
                 }`}
               >
-                Patient Login
+                {t('patientLoginTab')}
               </button>
               <button
                 type="button"
@@ -141,7 +152,7 @@ export default function LoginPage({ onSwitchToRegister }) {
                     : 'text-[#5C4C68] hover:text-[#24192C]'
                 }`}
               >
-                Admin Login
+                {t('adminLoginTab')}
               </button>
             </div>
 
@@ -153,7 +164,7 @@ export default function LoginPage({ onSwitchToRegister }) {
                   htmlFor="login-email"
                   className="block text-sm font-medium text-[#24192C] mb-1.5"
                 >
-                  Email Address
+                  {t('emailLabel')}
                 </label>
                 <div className="relative">
                   <Mail
@@ -168,7 +179,7 @@ export default function LoginPage({ onSwitchToRegister }) {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email address"
+                    placeholder={t('emailPlaceholder')}
                     className="pc-input !pl-9"
                   />
                 </div>
@@ -179,7 +190,7 @@ export default function LoginPage({ onSwitchToRegister }) {
                   htmlFor="login-password"
                   className="block text-sm font-medium text-[#24192C] mb-1.5"
                 >
-                  Password
+                  {t('passwordLabel')}
                 </label>
                 <div className="relative">
                   <Lock
@@ -194,7 +205,7 @@ export default function LoginPage({ onSwitchToRegister }) {
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter your password"
+                    placeholder={t('passwordPlaceholder')}
                     className="pc-input !pl-9"
                   />
                 </div>
@@ -207,10 +218,10 @@ export default function LoginPage({ onSwitchToRegister }) {
               >
                 <span>
                   {loading
-                    ? 'Signing in...'
+                    ? t('signingInBtn')
                     : roleMode === 'admin'
-                    ? 'Sign In as Administrator'
-                    : 'Sign In to Patient Portal'}
+                    ? t('signInAdminBtn')
+                    : t('signInPatientBtn')}
                 </span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -224,10 +235,10 @@ export default function LoginPage({ onSwitchToRegister }) {
                   onClick={onSwitchToRegister}
                   className="font-semibold text-[#9D4E7B] hover:underline cursor-pointer text-left sm:text-right"
                 >
-                  New Patient? Register here
+                  {t('newPatientPrompt')}
                 </button>
               ) : (
-                <span className="text-[#7D6D89]">Administrator Portal</span>
+                <span className="text-[#7D6D89]">{t('adminPortalLabel')}</span>
               )}
             </div>
           </div>

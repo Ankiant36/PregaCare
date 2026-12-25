@@ -7,6 +7,7 @@ import DoctorDirectoryPage from './pages/DoctorDirectoryPage';
 import HealthRecordsPage from './pages/HealthRecordsPage';
 import LoginPage from './pages/LoginPage';
 import MedicationManagementPage from './pages/MedicationManagementPage';
+import MentalHealthPage from './pages/MentalHealthPage';
 import PatientDashboardPage from './pages/PatientDashboardPage';
 import PregnancyProfilePage from './pages/PregnancyProfilePage';
 import PregnancyTrackerPage from './pages/PregnancyTrackerPage';
@@ -14,6 +15,7 @@ import RegisterPage from './pages/RegisterPage';
 import SymptomTrackerPage from './pages/SymptomTrackerPage';
 import WellnessGuidePage from './pages/WellnessGuidePage';
 import { AuthProvider, useAuth } from './services/authContext';
+import { LanguageProvider } from './services/languageContext';
 import { PREGACARE_BRAND } from './styles/theme';
 
 const PAGE_TITLES = {
@@ -24,6 +26,7 @@ const PAGE_TITLES = {
   tracker: 'Pregnancy Tracker',
   health: 'Health Records',
   symptoms: 'Symptom Tracker',
+  'mental-health': 'Mental Health Support',
   doctors: 'Doctor Directory',
   appointments: 'Appointments',
   medications: 'Medication Management',
@@ -37,6 +40,7 @@ const VALID_PAGES = new Set([
   'tracker',
   'health',
   'symptoms',
+  'mental-health',
   'doctors',
   'appointments',
   'medications',
@@ -172,6 +176,12 @@ function PregaCareRouter() {
             <SymptomTrackerPage />
           </ProtectedRoute>
         );
+      case 'mental-health':
+        return (
+          <ProtectedRoute allowedRoles={['patient', 'admin']}>
+            <MentalHealthPage onNavigate={handleNavigate} />
+          </ProtectedRoute>
+        );
       case 'doctors':
         return (
           <ProtectedRoute allowedRoles={['patient', 'admin']}>
@@ -223,8 +233,10 @@ function PregaCareRouter() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <PregaCareRouter />
-    </AuthProvider>
+    <LanguageProvider>
+      <AuthProvider>
+        <PregaCareRouter />
+      </AuthProvider>
+    </LanguageProvider>
   );
 }

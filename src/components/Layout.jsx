@@ -3,6 +3,8 @@ import {
   Activity,
   BookOpen,
   Calendar,
+  Globe,
+  HeartHandshake,
   HeartPulse,
   LayoutDashboard,
   LogOut,
@@ -14,28 +16,32 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../services/authContext';
+import { useLanguage } from '../services/languageContext';
 import { PREGACARE_BRAND } from '../styles/theme';
 
 const PATIENT_NAV = [
-  { id: 'dashboard', label: 'Patient Dashboard', Icon: LayoutDashboard },
-  { id: 'profile', label: 'Pregnancy Profile', Icon: UserCheck },
-  { id: 'tracker', label: 'Pregnancy Tracker', Icon: Calendar },
-  { id: 'health', label: 'Health Records', Icon: HeartPulse },
-  { id: 'symptoms', label: 'Symptom Tracker', Icon: Activity },
-  { id: 'doctors', label: 'Doctor Directory', Icon: Stethoscope },
-  { id: 'appointments', label: 'Appointments', Icon: Calendar },
-  { id: 'medications', label: 'Medications', Icon: Pill },
-  { id: 'wellness', label: 'Wellness Guide', Icon: BookOpen },
+  { id: 'dashboard', labelKey: 'nav_dashboard', Icon: LayoutDashboard },
+  { id: 'profile', labelKey: 'nav_profile', Icon: UserCheck },
+  { id: 'tracker', labelKey: 'nav_tracker', Icon: Calendar },
+  { id: 'health', labelKey: 'nav_health', Icon: HeartPulse },
+  { id: 'symptoms', labelKey: 'nav_symptoms', Icon: Activity },
+  { id: 'mental-health', labelKey: 'nav_mentalHealth', Icon: HeartHandshake },
+  { id: 'doctors', labelKey: 'nav_doctors', Icon: Stethoscope },
+  { id: 'appointments', labelKey: 'nav_appointments', Icon: Calendar },
+  { id: 'medications', labelKey: 'nav_medications', Icon: Pill },
+  { id: 'wellness', labelKey: 'nav_wellness', Icon: BookOpen },
 ];
 
 const ADMIN_NAV = [
-  { id: 'admin', label: 'Admin Dashboard', Icon: ShieldCheck },
-  { id: 'doctors', label: 'Doctor Directory', Icon: Stethoscope },
-  { id: 'wellness', label: 'Wellness Guide', Icon: BookOpen },
+  { id: 'admin', labelKey: 'nav_admin', Icon: ShieldCheck },
+  { id: 'doctors', labelKey: 'nav_doctors', Icon: Stethoscope },
+  { id: 'mental-health', labelKey: 'nav_mentalHealth', Icon: HeartHandshake },
+  { id: 'wellness', labelKey: 'nav_wellness', Icon: BookOpen },
 ];
 
 export default function Layout({ currentPage, onNavigate, children }) {
   const { user, isAdmin, logout } = useAuth();
+  const { lang, toggleLanguage, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = isAdmin ? ADMIN_NAV : PATIENT_NAV;
@@ -84,7 +90,7 @@ export default function Layout({ currentPage, onNavigate, children }) {
         </div>
 
         <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1" aria-label="Main navigation">
-          {navItems.map(({ id, label, Icon }) => {
+          {navItems.map(({ id, labelKey, Icon }) => {
             const active = currentPage === id;
             return (
               <button
@@ -103,7 +109,7 @@ export default function Layout({ currentPage, onNavigate, children }) {
                   }`}
                   aria-hidden="true"
                 />
-                <span className="truncate">{label}</span>
+                <span className="truncate">{t(labelKey)}</span>
               </button>
             );
           })}
@@ -112,7 +118,7 @@ export default function Layout({ currentPage, onNavigate, children }) {
         <div className="p-4 border-t border-[#EADFF0] bg-[#FAF7FC]">
           <p className="text-xs font-semibold text-[#24192C] truncate">{user?.full_name}</p>
           <p className="mt-0.5 text-xs text-[#7D6D89] truncate">
-            {isAdmin ? 'Administrator' : 'Patient'} · {user?.email}
+            {isAdmin ? t('roleAdmin') : t('rolePatient')} · {user?.email}
           </p>
         </div>
       </aside>
@@ -135,12 +141,21 @@ export default function Layout({ currentPage, onNavigate, children }) {
                 {PREGACARE_BRAND.shortName}
               </span>
               <span aria-hidden="true">/</span>
-              <span className="text-[#5C4C68] truncate">{activeItem.label}</span>
+              <span className="text-[#5C4C68] truncate">{t(activeItem.labelKey)}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
-            <span className="hidden sm:inline text-xs text-[#5C4C68] whitespace-nowrap">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={toggleLanguage}
+              aria-label={lang === 'en' ? 'Switch language to Bangla' : 'Switch language to English'}
+              className="pc-btn-secondary !py-1.5 !px-3 !text-xs"
+            >
+              <Globe className="h-3.5 w-3.5 text-[#7C5BA6]" aria-hidden="true" />
+              <span>{t('langSwitchLabel')}</span>
+            </button>
+            <span className="hidden md:inline text-xs text-[#5C4C68] whitespace-nowrap">
               {user?.full_name}
             </span>
             <button
@@ -149,7 +164,7 @@ export default function Layout({ currentPage, onNavigate, children }) {
               className="pc-btn-secondary !py-1.5 !px-3 !text-xs"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Log Out</span>
+              <span className="hidden sm:inline">{t('logOut')}</span>
             </button>
           </div>
         </header>
@@ -160,13 +175,8 @@ export default function Layout({ currentPage, onNavigate, children }) {
 
         <footer className="border-t border-[#EADFF0] bg-white px-4 sm:px-8 py-4 text-xs text-[#7D6D89]">
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span className="font-medium text-[#5C4C68]">
-              {PREGACARE_BRAND.fullTitle}
-            </span>
-            <span className="max-w-2xl leading-relaxed">
-              Academic wellness tracking platform. Not intended for clinical diagnosis or
-              emergency medical care.
-            </span>
+            <span className="font-medium text-[#5C4C68]">{t('brandFull')}</span>
+            <span className="max-w-2xl leading-relaxed">{t('footerDisclaimer')}</span>
           </div>
         </footer>
       </div>

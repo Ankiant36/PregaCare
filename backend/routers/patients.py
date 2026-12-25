@@ -159,6 +159,18 @@ def get_patient_dashboard(current_user=Depends(require_patient)):
         )
         recent_symptoms = [serialize_row(r) for r in cursor.fetchall()]
 
+        cursor.execute(
+            """
+            SELECT checkin_id, check_in_date, mood, stress_level, sleep_hours, notes
+            FROM mental_health_logs
+            WHERE patient_id = %s
+            ORDER BY check_in_date DESC, checkin_id DESC
+            LIMIT 1
+            """,
+            (patient_id,),
+        )
+        latest_mental_health = serialize_row(cursor.fetchone())
+
     return {
         "patient_name": current_user["full_name"],
         "patient_id": patient_id,
@@ -168,4 +180,5 @@ def get_patient_dashboard(current_user=Depends(require_patient)):
         "upcoming_appointments": upcoming_appointments,
         "medication_reminders": medication_reminders,
         "recent_symptoms": recent_symptoms,
+        "latest_mental_health": latest_mental_health,
     }

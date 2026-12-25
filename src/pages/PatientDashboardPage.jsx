@@ -1,12 +1,15 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Calendar, HeartPulse, Pill, Plus, RefreshCw } from 'lucide-react';
+import { Calendar, HeartHandshake, HeartPulse, Pill, Plus, RefreshCw } from 'lucide-react';
 import EmptyState from '../components/EmptyState';
 import MetricTile from '../components/MetricTile';
 import StatusNotice from '../components/StatusNotice';
+import SupportCheckIn from '../components/SupportCheckIn';
 import { api } from '../services/api';
+import { useLanguage } from '../services/languageContext';
 import { APPOINTMENT_STATUS_STYLES } from '../styles/theme';
 
 export default function PatientDashboardPage({ onNavigate }) {
+  const { t, lang } = useLanguage();
   const [dashboard, setDashboard] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -46,20 +49,21 @@ export default function PatientDashboardPage({ onNavigate }) {
   const records = dashboard?.recent_health_records || [];
   const appointments = dashboard?.upcoming_appointments || [];
   const reminders = dashboard?.medication_reminders || [];
+  const latestMentalHealth = dashboard?.latest_mental_health || null;
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-medium text-[#9D4E7B]">Patient Overview</p>
+          <p className="text-xs font-medium text-[#9D4E7B]">{t('patientOverview')}</p>
           <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#24192C]">
-            Welcome, {dashboard?.patient_name || 'Expecting Mother'}
+            {t('welcome')}, {dashboard?.patient_name || t('expectingMother')}
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <button type="button" onClick={loadDashboard} className="pc-btn-secondary">
             <RefreshCw className="h-4 w-4" aria-hidden="true" />
-            <span>Refresh</span>
+            <span>{t('refresh')}</span>
           </button>
           <button
             type="button"
@@ -67,34 +71,37 @@ export default function PatientDashboardPage({ onNavigate }) {
             className="pc-btn-primary"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Add Health Record</span>
+            <span>{t('addHealthRecord')}</span>
           </button>
         </div>
       </div>
 
       <StatusNotice type="error" message={error} onDismiss={() => setError('')} />
 
+      {/* Instant Support Check-In so expecting mothers immediately know what support they need */}
+      <SupportCheckIn onNavigate={onNavigate} />
+
       {/* Pregnancy Summary Strip */}
       {pregnancy ? (
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <MetricTile
-              label="Current Pregnancy Week"
+              label={t('currentWeekLabel')}
               value={`Week ${pregnancy.current_week}`}
               detail={`Day ${pregnancy.current_day_in_week} of 7 · ${pregnancy.days_remaining} days remaining`}
             />
             <MetricTile
-              label="Current Trimester"
+              label={t('currentTrimesterLabel')}
               value={`Trimester ${pregnancy.trimester}`}
               detail={pregnancy.trimester_label}
             />
             <MetricTile
-              label="Estimated Delivery Date"
+              label={t('eddLabel')}
               value={pregnancy.estimated_due_date}
               detail={`Estimated from LMP ${pregnancy.lmp_date}`}
             />
             <MetricTile
-              label="Pregnancy Progress"
+              label={t('progressLabel')}
               value={`${pregnancy.progress_percent}%`}
               detail="Based on 40-week gestational timeline"
             />
@@ -110,7 +117,7 @@ export default function PatientDashboardPage({ onNavigate }) {
             <div className="flex-1 w-full space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                 <span className="font-semibold text-[#24192C]">
-                  Gestational Progress Timeline
+                  {t('timelineHeading')}
                 </span>
                 <span className="font-mono-nums text-xs text-[#5C4C68]">
                   {pregnancy.progress_percent}% Complete · Week {pregnancy.current_week} of 40
@@ -134,7 +141,7 @@ export default function PatientDashboardPage({ onNavigate }) {
                     onClick={() => onNavigate('wellness')}
                     className="font-semibold text-[#9D4E7B] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    Open Weekly Wellness Guide
+                    {t('openWellnessGuide')}
                   </button>
                 </div>
               ) : null}
@@ -158,7 +165,7 @@ export default function PatientDashboardPage({ onNavigate }) {
             <div className="flex items-center gap-2">
               <HeartPulse className="h-4 w-4 text-[#9D4E7B]" aria-hidden="true" />
               <h2 className="font-display text-lg font-semibold text-[#24192C]">
-                Recent Health Records
+                {t('recentHealthRecords')}
               </h2>
             </div>
             <button
@@ -166,7 +173,7 @@ export default function PatientDashboardPage({ onNavigate }) {
               onClick={() => onNavigate('health')}
               className="text-xs font-semibold text-[#9D4E7B] hover:underline cursor-pointer"
             >
-              Manage All
+              {t('manageAll')}
             </button>
           </div>
 
@@ -218,7 +225,7 @@ export default function PatientDashboardPage({ onNavigate }) {
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4 text-[#7C5BA6]" aria-hidden="true" />
                 <h2 className="font-display text-lg font-semibold text-[#24192C]">
-                  Upcoming Appointments
+                  {t('upcomingAppointments')}
                 </h2>
               </div>
               <button
@@ -226,7 +233,7 @@ export default function PatientDashboardPage({ onNavigate }) {
                 onClick={() => onNavigate('appointments')}
                 className="text-xs font-semibold text-[#9D4E7B] hover:underline cursor-pointer"
               >
-                Book / View
+                {t('bookView')}
               </button>
             </div>
 
@@ -272,7 +279,7 @@ export default function PatientDashboardPage({ onNavigate }) {
               <div className="flex items-center gap-2">
                 <Pill className="h-4 w-4 text-[#9D4E7B]" aria-hidden="true" />
                 <h2 className="font-display text-lg font-semibold text-[#24192C]">
-                  Medication Reminders
+                  {t('medicationReminders')}
                 </h2>
               </div>
               <button
@@ -280,7 +287,7 @@ export default function PatientDashboardPage({ onNavigate }) {
                 onClick={() => onNavigate('medications')}
                 className="text-xs font-semibold text-[#9D4E7B] hover:underline cursor-pointer"
               >
-                Manage
+                {t('manage')}
               </button>
             </div>
 
@@ -309,6 +316,48 @@ export default function PatientDashboardPage({ onNavigate }) {
                   </li>
                 ))}
               </ul>
+            )}
+          </section>
+
+          <section className="pc-card p-6 space-y-3 bg-[#FAF7FC]">
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2">
+                <HeartHandshake className="h-4 w-4 text-[#7C5BA6]" aria-hidden="true" />
+                <h2 className="font-display text-lg font-semibold text-[#24192C]">
+                  {t('mentalHealthCardTitle')}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('mental-health')}
+                className="text-xs font-semibold text-[#9D4E7B] hover:underline cursor-pointer"
+              >
+                {t('openMentalHealth')}
+              </button>
+            </div>
+
+            {latestMentalHealth ? (
+              <div className="text-sm text-[#5C4C68] space-y-1">
+                <p className="font-medium text-[#24192C] capitalize">
+                  {t('latestMood')}: {latestMentalHealth.mood} · {t('stressLevel')}:{' '}
+                  {latestMentalHealth.stress_level}
+                </p>
+                <p className="font-mono-nums text-xs text-[#7D6D89]">
+                  {latestMentalHealth.check_in_date}
+                  {latestMentalHealth.sleep_hours != null
+                    ? lang === 'bn'
+                      ? ` · ঘুম: ${latestMentalHealth.sleep_hours} ঘণ্টা`
+                      : ` · Sleep: ${latestMentalHealth.sleep_hours} hrs`
+                    : ''}
+                </p>
+                {latestMentalHealth.notes ? (
+                  <p className="text-xs text-[#5C4C68] pt-1">{latestMentalHealth.notes}</p>
+                ) : null}
+              </div>
+            ) : (
+              <p className="text-sm text-[#5C4C68] leading-relaxed">
+                {t('noMentalHealthYet')}
+              </p>
             )}
           </section>
         </div>

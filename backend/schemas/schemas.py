@@ -56,7 +56,7 @@ class HealthRecordCreate(BaseModel):
     weight_kg: float = Field(..., gt=25, lt=250)
     systolic_bp: int = Field(..., ge=60, le=250)
     diastolic_bp: int = Field(..., ge=35, le=150)
-    blood_sugar_mg_dl: float = Field(..., ge=30, le=550)
+    blood_sugar_mg_dl: Optional[float] = Field(default=None, ge=30, le=550)
     heart_rate_bpm: Optional[int] = Field(default=None, ge=35, le=220)
     notes: Optional[str] = Field(default=None, max_length=1000)
 
@@ -66,6 +66,23 @@ class SymptomLogCreate(BaseModel):
     log_date: date
     symptom_name: str = Field(..., min_length=2, max_length=120)
     severity: Literal["mild", "moderate", "severe"] = "mild"
+    notes: Optional[str] = Field(default=None, max_length=1000)
+
+
+# --- MENTAL HEALTH SUPPORT ---
+class MentalHealthCheckInCreate(BaseModel):
+    check_in_date: date
+    mood: Literal["calm", "happy", "tired", "anxious", "overwhelmed"] = "calm"
+    stress_level: Literal["low", "moderate", "high"] = "low"
+    sleep_hours: Optional[float] = Field(default=None, ge=0, le=24)
+    notes: Optional[str] = Field(default=None, max_length=1000)
+
+
+class MentalHealthCheckInPatch(BaseModel):
+    check_in_date: Optional[date] = None
+    mood: Optional[Literal["calm", "happy", "tired", "anxious", "overwhelmed"]] = None
+    stress_level: Optional[Literal["low", "moderate", "high"]] = None
+    sleep_hours: Optional[float] = Field(default=None, ge=0, le=24)
     notes: Optional[str] = Field(default=None, max_length=1000)
 
 

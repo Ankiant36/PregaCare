@@ -1,7 +1,9 @@
 import os
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request, status
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from database.connection import get_db_cursor
 from routers import (
@@ -11,6 +13,7 @@ from routers import (
     doctors,
     health_records,
     medications,
+    mental_health,
     patients,
     pregnancies,
     symptoms,
@@ -23,9 +26,11 @@ app = FastAPI(
     title="PregaCare – Pregnancy Wellness and Health Monitoring API",
     description=(
         "REST API backend for PregaCare – Pregnancy Wellness and Health Monitoring. "
-        "Academic Software Engineering & DBMS project powered by FastAPI and MySQL."
+        "Built with Python, FastAPI, Pydantic, and MySQL."
     ),
-    version="1.0.0",
+    version="1.1.0",
+    docs_url="/docs",
+    redoc_url="/redoc",
 )
 
 raw_origins = os.getenv(
@@ -43,7 +48,32 @@ app.add_middleware(
 )
 
 
-@app.get("/api/health", tags=["System"])
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(_request: Request, exc: RequestValidationError):
+    """Return clean, readable validation errors for Pydantic input checks."""
+    details = [
+        {
+            "field": ".".join(str(part) for part in err.get("loc", []) if part != "body"),
+            "message": err.get("msg", "Invalid value"),
+        }
+        for err in exc.errors()
+    ]
+    return JSONResponse(
+        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+        content={"detail": "Validation failed.", "errors": details},
+    )
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(_request: Request, _exc: Exception):
+    """Prevent internal tracebacks from leaking in API responses."""
+    return JSONResponse(
+        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        content={"detail": "An unexpected server error occurred. Please try again."},
+    )
+
+
+@app.get("/api/health", tags=["System"], summary="Health and database status check")
 def health_check():
     try:
         with get_db_cursor() as cursor:
@@ -73,6 +103,7 @@ app.include_router(patients.router)
 app.include_router(pregnancies.router)
 app.include_router(health_records.router)
 app.include_router(symptoms.router)
+app.include_router(mental_health.router)
 app.include_router(doctors.router)
 app.include_router(appointments.router)
 app.include_router(medications.router)

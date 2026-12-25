@@ -46,6 +46,12 @@ export const api = {
     request(`/api/symptoms/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
   deleteSymptom: (id) => request(`/api/symptoms/${id}`, { method: 'DELETE' }),
 
+  listMentalHealthCheckIns: () => request('/api/mental-health'),
+  createMentalHealthCheckIn: (payload) =>
+    request('/api/mental-health', { method: 'POST', body: JSON.stringify(payload) }),
+  deleteMentalHealthCheckIn: (id) =>
+    request(`/api/mental-health/${id}`, { method: 'DELETE' }),
+
   listDoctors: (includeInactive = false) =>
     request(`/api/doctors${includeInactive ? '?include_inactive=true' : ''}`),
   createDoctor: (payload) =>

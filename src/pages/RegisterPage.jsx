@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
-import { ArrowLeft, UserPlus } from 'lucide-react';
+import { ArrowLeft, Globe, UserPlus } from 'lucide-react';
 import StatusNotice from '../components/StatusNotice';
 import { useAuth } from '../services/authContext';
+import { useLanguage } from '../services/languageContext';
 import { PREGACARE_BRAND } from '../styles/theme';
 
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
 export default function RegisterPage({ onSwitchToLogin }) {
   const { registerPatient } = useAuth();
+  const { lang, toggleLanguage, t } = useLanguage();
   const [form, setForm] = useState({
     full_name: '',
     email: '',
@@ -60,14 +62,25 @@ export default function RegisterPage({ onSwitchToLogin }) {
         <span className="font-display text-xl font-bold text-[#24192C] whitespace-nowrap shrink-0">
           {PREGACARE_BRAND.shortName}
         </span>
-        <button
-          type="button"
-          onClick={onSwitchToLogin}
-          className="pc-btn-secondary !py-1.5 !px-3.5 !text-xs"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Back to Login</span>
-        </button>
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            aria-label={lang === 'en' ? 'Switch language to Bangla' : 'Switch language to English'}
+            className="pc-btn-secondary !py-1.5 !px-3 !text-xs"
+          >
+            <Globe className="h-3.5 w-3.5 text-[#7C5BA6]" aria-hidden="true" />
+            <span>{t('langSwitchLabel')}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onSwitchToLogin}
+            className="pc-btn-secondary !py-1.5 !px-3.5 !text-xs"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{t('backToLogin')}</span>
+          </button>
+        </div>
       </header>
 
       <main className="flex-1 max-w-2xl w-full mx-auto px-4 sm:px-8 py-10">
@@ -81,10 +94,10 @@ export default function RegisterPage({ onSwitchToLogin }) {
             />
             <div>
               <p className="text-xs font-medium text-[#9D4E7B]">
-                {PREGACARE_BRAND.fullTitle}
+                {t('brandFull')}
               </p>
               <h1 className="mt-0.5 font-display text-2xl font-semibold text-[#24192C]">
-                Create Your Patient Account
+                {t('registerHeading')}
               </h1>
             </div>
           </div>
@@ -99,7 +112,7 @@ export default function RegisterPage({ onSwitchToLogin }) {
                     htmlFor="reg-name"
                     className="block text-sm font-medium text-[#24192C] mb-1.5"
                   >
-                    Full Name *
+                    {t('fullNameLabel')}
                   </label>
                   <input
                     id="reg-name"
@@ -118,7 +131,7 @@ export default function RegisterPage({ onSwitchToLogin }) {
                     htmlFor="reg-email"
                     className="block text-sm font-medium text-[#24192C] mb-1.5"
                   >
-                    Email Address *
+                    {t('emailLabel')} *
                   </label>
                   <input
                     id="reg-email"
@@ -136,7 +149,7 @@ export default function RegisterPage({ onSwitchToLogin }) {
                     htmlFor="reg-password"
                     className="block text-sm font-medium text-[#24192C] mb-1.5"
                   >
-                    Password * (min 8 characters)
+                    {t('passwordLabel')} * (min 8)
                   </label>
                   <input
                     id="reg-password"
@@ -145,7 +158,7 @@ export default function RegisterPage({ onSwitchToLogin }) {
                     minLength={8}
                     value={form.password}
                     onChange={handleChange('password')}
-                    placeholder="Create a secure password"
+                    placeholder={t('passwordPlaceholder')}
                     className="pc-input"
                   />
                 </div>
@@ -155,7 +168,7 @@ export default function RegisterPage({ onSwitchToLogin }) {
                     htmlFor="reg-confirm"
                     className="block text-sm font-medium text-[#24192C] mb-1.5"
                   >
-                    Confirm Password *
+                    {t('confirmPasswordLabel')}
                   </label>
                   <input
                     id="reg-confirm"
@@ -164,7 +177,7 @@ export default function RegisterPage({ onSwitchToLogin }) {
                     minLength={8}
                     value={form.confirmPassword}
                     onChange={handleChange('confirmPassword')}
-                    placeholder="Repeat password"
+                    placeholder={t('passwordPlaceholder')}
                     className="pc-input"
                   />
                 </div>
@@ -174,7 +187,7 @@ export default function RegisterPage({ onSwitchToLogin }) {
                     htmlFor="reg-phone"
                     className="block text-sm font-medium text-[#24192C] mb-1.5"
                   >
-                    Phone Number
+                    {t('phoneLabel')}
                   </label>
                   <input
                     id="reg-phone"
@@ -191,7 +204,7 @@ export default function RegisterPage({ onSwitchToLogin }) {
                     htmlFor="reg-dob"
                     className="block text-sm font-medium text-[#24192C] mb-1.5"
                   >
-                    Date of Birth
+                    {t('dobLabel')}
                   </label>
                   <input
                     id="reg-dob"
@@ -207,7 +220,7 @@ export default function RegisterPage({ onSwitchToLogin }) {
                     htmlFor="reg-blood"
                     className="block text-sm font-medium text-[#24192C] mb-1.5"
                   >
-                    Blood Group
+                    {t('bloodGroupLabel')}
                   </label>
                   <select
                     id="reg-blood"
@@ -229,7 +242,7 @@ export default function RegisterPage({ onSwitchToLogin }) {
                 <button type="submit" disabled={loading} className="pc-btn-primary">
                   <UserPlus className="h-4 w-4" aria-hidden="true" />
                   <span>
-                    {loading ? 'Creating Account...' : 'Register Patient Account'}
+                    {loading ? t('creatingAccountBtn') : t('registerBtn')}
                   </span>
                 </button>
                 <button
@@ -237,7 +250,7 @@ export default function RegisterPage({ onSwitchToLogin }) {
                   onClick={onSwitchToLogin}
                   className="text-sm font-medium text-[#9D4E7B] hover:underline cursor-pointer"
                 >
-                  Already registered? Sign in
+                  {t('alreadyRegistered')}
                 </button>
               </div>
             </form>

@@ -15,6 +15,7 @@ SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS medication_reminders;
 DROP TABLE IF EXISTS medications;
 DROP TABLE IF EXISTS appointments;
+DROP TABLE IF EXISTS mental_health_logs;
 DROP TABLE IF EXISTS symptom_logs;
 DROP TABLE IF EXISTS health_records;
 DROP TABLE IF EXISTS pregnancies;
@@ -106,7 +107,7 @@ CREATE TABLE health_records (
   weight_kg DECIMAL(5,2) NOT NULL,
   systolic_bp SMALLINT UNSIGNED NOT NULL,
   diastolic_bp SMALLINT UNSIGNED NOT NULL,
-  blood_sugar_mg_dl DECIMAL(5,1) NOT NULL,
+  blood_sugar_mg_dl DECIMAL(5,1) NULL,
   heart_rate_bpm SMALLINT UNSIGNED NULL,
   notes TEXT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -117,7 +118,7 @@ CREATE TABLE health_records (
     ON UPDATE CASCADE,
   CONSTRAINT chk_weight_positive CHECK (weight_kg > 20 AND weight_kg < 300),
   CONSTRAINT chk_bp_range CHECK (systolic_bp BETWEEN 50 AND 260 AND diastolic_bp BETWEEN 30 AND 160),
-  CONSTRAINT chk_sugar_range CHECK (blood_sugar_mg_dl BETWEEN 20 AND 600),
+  CONSTRAINT chk_sugar_range CHECK (blood_sugar_mg_dl IS NULL OR blood_sugar_mg_dl BETWEEN 20 AND 600),
   INDEX idx_health_patient_date (patient_id, record_date)
 ) ENGINE=InnoDB;
 
@@ -137,6 +138,26 @@ CREATE TABLE symptom_logs (
     ON UPDATE CASCADE,
   INDEX idx_symptoms_patient_date (patient_id, log_date),
   INDEX idx_symptoms_severity (severity)
+) ENGINE=InnoDB;
+
+-- 6B. MENTAL_HEALTH_LOGS TABLE (1-to-many daily emotional & stress check-ins)
+CREATE TABLE mental_health_logs (
+  checkin_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  patient_id INT UNSIGNED NOT NULL,
+  check_in_date DATE NOT NULL,
+  mood ENUM('calm', 'happy', 'tired', 'anxious', 'overwhelmed') NOT NULL DEFAULT 'calm',
+  stress_level ENUM('low', 'moderate', 'high') NOT NULL DEFAULT 'low',
+  sleep_hours DECIMAL(4,1) NULL,
+  notes TEXT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_mental_health_patient
+    FOREIGN KEY (patient_id) REFERENCES patients(patient_id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE,
+  CONSTRAINT chk_sleep_hours CHECK (sleep_hours IS NULL OR (sleep_hours >= 0 AND sleep_hours <= 24)),
+  INDEX idx_mental_health_patient_date (patient_id, check_in_date),
+  INDEX idx_mental_health_stress (stress_level)
 ) ENGINE=InnoDB;
 
 -- 7. APPOINTMENTS TABLE (Connects patients and doctors)
