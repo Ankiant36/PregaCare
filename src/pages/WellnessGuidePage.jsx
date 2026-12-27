@@ -110,7 +110,7 @@ export default function WellnessGuidePage() {
             <h2 className="px-2 font-display text-base font-semibold text-[#24192C]">
               Select Week (Trimester {trimesterFilter})
             </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-1.5 max-h-[520px] overflow-y-auto pr-1">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-1.5 max-h-130 overflow-y-auto pr-1">
               {trimesterGuides.map((g) => {
                 const selected = activeGuide?.week_number === g.week_number;
                 return (
@@ -165,7 +165,7 @@ export default function WellnessGuidePage() {
                     </div>
                   </div>
 
-                  <div className="md:col-span-5 bg-[#FFFDF2] min-h-[180px] flex items-center justify-center p-3">
+                  <div className="md:col-span-5 bg-[#FFFDF2] min-h-48 flex items-center justify-center p-3">
                     <img
                       src="/assets/aistudio/image_e8d82fde.png"
                       alt="PregaCare maternal wellness illustration"

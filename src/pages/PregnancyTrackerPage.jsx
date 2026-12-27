@@ -221,7 +221,7 @@ export default function PregnancyTrackerPage() {
                 </div>
                 <div className="h-3.5 w-full rounded-full bg-[#F2EBF6] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#D982B5] to-[#7C5BA6]"
+                    className="h-full rounded-full bg-linear-to-r from-[#D982B5] to-[#7C5BA6]"
                     style={{
                       width: `${Math.min(100, Math.max(2, displayData.progress_percent))}%`,
                     }}

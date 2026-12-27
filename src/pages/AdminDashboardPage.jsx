@@ -281,7 +281,7 @@ export default function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedPatientData(null)}
-                  className="pc-btn-secondary !py-1 !px-3 !text-xs"
+                  className="pc-btn-secondary py-1! px-3! text-xs!"
                 >
                   Close
                 </button>

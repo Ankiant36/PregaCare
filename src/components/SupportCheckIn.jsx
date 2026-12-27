@@ -113,7 +113,7 @@ export default function SupportCheckIn({ onNavigate }) {
           <button
             type="button"
             onClick={handleReset}
-            className="pc-btn-secondary !py-1.5 !px-3 !text-xs self-start"
+            className="pc-btn-secondary py-1.5! px-3! text-xs self-start"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{t('supportChangeBtn')}</span>

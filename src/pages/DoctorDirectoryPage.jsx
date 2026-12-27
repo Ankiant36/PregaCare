@@ -59,7 +59,7 @@ export default function DoctorDirectoryPage({ onBookWithDoctor }) {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by doctor, specialty, or clinic..."
             aria-label="Search doctors"
-            className="pc-input !pl-9"
+            className="pc-input pl-9!"
           />
         </div>
       </div>

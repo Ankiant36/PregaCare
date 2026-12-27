@@ -415,7 +415,7 @@ export default function MentalHealthPage({ onNavigate }) {
 
           <div className="flex flex-col items-center justify-center py-6 gap-5">
             <div
-              className={`h-40 w-40 rounded-full bg-gradient-to-br from-[#FDF2F7] to-[#EFE7F8] border-2 border-[#D9C2EB] flex flex-col items-center justify-center transition-transform duration-1000 ${
+              className={`h-40 w-40 rounded-full bg-linear-to-br from-[#FDF2F7] to-[#EFE7F8] border-2 border-[#D9C2EB] flex flex-col items-center justify-center transition-transform duration-1000 ${
                 isBreathing ? activePhase.scale : 'scale-100'
               }`}
             >

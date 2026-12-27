@@ -67,7 +67,7 @@ export default function RegisterPage({ onSwitchToLogin }) {
             type="button"
             onClick={toggleLanguage}
             aria-label={lang === 'en' ? 'Switch language to Bangla' : 'Switch language to English'}
-            className="pc-btn-secondary !py-1.5 !px-3 !text-xs"
+            className="pc-btn-secondary py-1.5! px-3! text-xs!"
           >
             <Globe className="h-3.5 w-3.5 text-[#7C5BA6]" aria-hidden="true" />
             <span>{t('langSwitchLabel')}</span>
@@ -75,7 +75,7 @@ export default function RegisterPage({ onSwitchToLogin }) {
           <button
             type="button"
             onClick={onSwitchToLogin}
-            className="pc-btn-secondary !py-1.5 !px-3.5 !text-xs"
+            className="pc-btn-secondary py-1.5! px-3.5! text-xs!"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{t('backToLogin')}</span>
