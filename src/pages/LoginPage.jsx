@@ -47,7 +47,7 @@ export default function LoginPage({ onSwitchToRegister }) {
             type="button"
             onClick={toggleLanguage}
             aria-label={lang === 'en' ? 'Switch language to Bangla' : 'Switch language to English'}
-            className="pc-btn-secondary !py-1.5 !px-3 !text-xs"
+            className="pc-btn-secondary py-1.5! px-3! text-xs!"
           >
             <Globe className="h-3.5 w-3.5 text-[#7C5BA6]" aria-hidden="true" />
             <span>{t('langSwitchLabel')}</span>
@@ -55,7 +55,7 @@ export default function LoginPage({ onSwitchToRegister }) {
           <button
             type="button"
             onClick={onSwitchToRegister}
-            className="pc-btn-secondary !py-1.5 !px-3.5 !text-xs"
+            className="pc-btn-secondary py-1.5! px-3.5! text-xs!"
           >
             {t('createPatientAccount')}
           </button>
@@ -180,7 +180,7 @@ export default function LoginPage({ onSwitchToRegister }) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t('emailPlaceholder')}
-                    className="pc-input !pl-9"
+                    className="pc-input pl-9!"
                   />
                 </div>
               </div>
@@ -206,7 +206,7 @@ export default function LoginPage({ onSwitchToRegister }) {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={t('passwordPlaceholder')}
-                    className="pc-input !pl-9"
+                    className="pc-input pl-9!"
                   />
                 </div>
               </div>

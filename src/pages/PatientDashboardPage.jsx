@@ -125,7 +125,7 @@ export default function PatientDashboardPage({ onNavigate }) {
               </div>
               <div className="h-3 w-full rounded-full bg-[#F2EBF6] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#D982B5] to-[#7C5BA6] transition-all duration-300"
+                  className="h-full rounded-full bg-linear-to-r from-[#D982B5] to-[#7C5BA6] transition-all duration-300"
                   style={{ width: `${Math.min(100, Math.max(2, pregnancy.progress_percent))}%` }}
                 />
               </div>
