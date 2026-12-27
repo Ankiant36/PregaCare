@@ -491,7 +491,7 @@ export default function MedicationManagementPage() {
                           }
                           className="rounded-lg border border-[#DCCDE5] bg-white px-2.5 py-1 text-xs w-32"
                         />
-                        <button type="submit" className="pc-btn-primary !py-1 !px-3 !text-xs">
+                        <button type="submit" className="pc-btn-primary py-1! px-3! text-xs">
                           Add
                         </button>
                         <button
@@ -503,7 +503,7 @@ export default function MedicationManagementPage() {
                               days_of_week: 'Daily',
                             })
                           }
-                          className="pc-btn-secondary !py-1 !px-2.5 !text-xs"
+                          className="pc-btn-secondary py-1! px-2.5! text-xs"
                         >
                           Cancel
                         </button>
