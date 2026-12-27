@@ -150,7 +150,7 @@ export default function Layout({ currentPage, onNavigate, children }) {
               type="button"
               onClick={toggleLanguage}
               aria-label={lang === 'en' ? 'Switch language to Bangla' : 'Switch language to English'}
-              className="pc-btn-secondary !py-1.5 !px-3 !text-xs"
+              className="pc-btn-secondary py-1.5! px-3! text-xs!"
             >
               <Globe className="h-3.5 w-3.5 text-[#7C5BA6]" aria-hidden="true" />
               <span>{t('langSwitchLabel')}</span>
@@ -161,7 +161,7 @@ export default function Layout({ currentPage, onNavigate, children }) {
             <button
               type="button"
               onClick={logout}
-              className="pc-btn-secondary !py-1.5 !px-3 !text-xs"
+              className="pc-btn-secondary py-1.5! px-3! text-xs!"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">{t('logOut')}</span>
